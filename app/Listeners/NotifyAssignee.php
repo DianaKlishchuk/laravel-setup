@@ -3,6 +3,7 @@
 namespace App\Listeners;
 
 use App\Events\TaskCreated;
+use App\Jobs\SendTelegramNotification;
 use Illuminate\Support\Facades\Log;
 
 class NotifyAssignee
@@ -17,6 +18,13 @@ class NotifyAssignee
                 'title' => $task->title,
                 'assigned_to' => $task->assigned_to,
             ]);
+
+            SendTelegramNotification::dispatch(
+                "Нове завдання призначено!\n"
+                . "Назва: {$task->title}\n"
+                . "ID завдання: {$task->id}\n"
+                . "Призначено користувачу: {$task->assigned_to}"
+            );
         }
     }
 }
